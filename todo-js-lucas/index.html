@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tarefas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+
+
+<body>
+  <main class="app">
+
+    <h1>Lista de tarefas</h1>
+
+    <form id="task-form">
+      <input id="task-input" type="text" placeholder="Nova tarefa" maxlength="120" aria-label="Nova tarefa">
+      <button type="submit" class="add-btn"><i class="fa-solid fa-plus"></i> Adicionar</button>
+    </form>
+
+    <div class="tools">
+
+         <input id="search-input" type="search" placeholder="Buscar tarefa" aria-label="Buscar tarefa">
+            <select id="filter-select" aria-label="Filtrar tarefas">
+        <option value="todas">Todas</option>
+        <option value="feitas">Feitas</option>
+        <option value="a-fazer">A fazer</option>
+            </select>
+    </div>
+
+    <ul id="task-list"></ul>
+
+    <p id="empty-msg" hidden>Nenhuma tarefa encontrada.</p>
+    
+    <p id="counter"></p>
+  </main>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>

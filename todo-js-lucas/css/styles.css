@@ -1,0 +1,95 @@
+:root {
+  --fundo: #e9eef3;
+  --card: #ffffff;
+  --texto: #1c2833;
+  --suave: #6b7885;
+  --linha: #d5dde5;
+  --destaque: #0f766e;
+  --destaque-escuro: #0b5c56;
+  --perigo: #b42318;
+  --raio: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo) url("../img/bg.jpg") center / cover fixed;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  align-self: flex-start;
+  background: var(--card);
+  border-radius: var(--raio);
+  padding: 24px;
+  box-shadow: 0 6px 24px rgba(28, 40, 51, 0.12);
+}
+
+h1 { font-size: 1.6rem; margin-bottom: 20px; }
+
+form, .tools { display: flex; gap: 8px; margin-bottom: 12px; }
+
+input, select, button { font: inherit; }
+
+input[type="text"], input[type="search"], select {
+  padding: 10px 12px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+}
+
+#task-input, #search-input { flex: 1; min-width: 0; }
+
+.add-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--destaque);
+  color: #fff;
+  cursor: pointer;
+}
+.add-btn:hover { background: var(--destaque-escuro); }
+
+#task-list { list-style: none; margin-top: 8px; }
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.task .text { flex: 1; overflow-wrap: anywhere; }
+.task.done .text { text-decoration: line-through; color: var(--suave); }
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: none;
+  color: var(--suave);
+  cursor: pointer;
+}
+.icon-btn:hover { color: var(--texto); border-color: var(--suave); }
+.task.done .check { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.delete:hover { color: var(--perigo); border-color: var(--perigo); }
+
+#empty-msg, #counter { margin-top: 14px; color: var(--suave); font-size: 0.9rem; }
+
+:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .app { padding: 16px; }
+  form, .tools { flex-direction: column; }
+}
